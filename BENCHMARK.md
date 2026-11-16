@@ -8,7 +8,7 @@ No speed or token savings are claimed. One small test found none.
 | Variant | Prompt | Subagent tokens | Tool uses | Time |
 | --- | --- | --- | --- | --- |
 | A | none | 39,448 | 4 | 13.5s |
-| B | previous `AGENTS.md` (with HarnessMM) | 41,220 | 5 | 15.7s |
+| B | previous `AGENTS.md` | 41,220 | 5 | 15.7s |
 | C | current `AGENTS.md` | 40,870 | 5 | 14.5s |
 
 All three fixed the bug and passed tests. Same fix in each.
