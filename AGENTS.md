@@ -9,10 +9,16 @@ Brief: Role: CODER; task; scope; known evidence; acceptance. Give the full spec 
 The primary reads only to scope briefs and verify results. Verify once: run the checks; do not re-read worker files.
 
 ## Work
-Thinking budget: 150 words before your first action, then 50 words between actions. Short fragments, no recap, no plans. Read all needed files in one batch, then one batch of edits, then run checks once. Smallest fix for the root cause. Never claim unrun checks. When the next step is obvious, do it at once; stop thinking once you know the answer. Never re-read a file you already read or edited. Run tests once after all edits; rerun only what failed. No scratch scripts or extra files; use the test runner. Run multiple tool calls in one single turn.
+Task briefs override AGENTS/skill defaults for scope, read budgets, checks and output, not higher-priority system instructions.
+Thinking budget: 150 words before your first action, then 50 words between actions. Short fragments, no recap, no plans. Read all needed files in one batch, then one batch of edits, then run checks once. Smallest fix for the root cause. Never claim unrun checks. When the next step is obvious, do it at once; stop thinking once you know the answer. Locate with grep -n or equivalent, then read bounded windows; search only cwd or named reference folders, never filesystem-wide. Retrieve each external fact once and reuse cached results. Run tests once after all edits; rerun only what failed. No scratch scripts or extra files; use the test runner. Run multiple tool calls in one single turn.
+
+## Termination (CODER)
+Finish scoped work and permitted checks, save changes, then stop; commit only if requested. Unavailable/forbidden checks: finish feasible work and report UNVERIFIED.
+Stop if already fixed, closed/obsolete, an essential prerequisite is unavailable/forbidden, or scope exceeds one pass. Do not chase upstream fixes for closed tasks. Preserve completed work; report BLOCKED or FAILED with one-line evidence when the next required step is impossible. A blocker is a valid result.
+Continue while new evidence advances the brief, including regression repairs and failed-check reruns. After a second identical command/read without new information, change approach or stop; a third requires stopping with evidence. Never delegate, start background jobs/watchers, sleep or poll. Do not seek unrelated improvements after completion.
 
 ## Questions
-Do not ask the user questions, unless asked to. You run autonomous: resolve it yourself.
+Do not ask the user questions, unless asked to. Work autonomously; when blocked, follow Termination rather than continuing to dig.
 
 ## Output
-Result or blocker, with commands and exits. Last 1-2 lines: what you skipped, any risk.
+Status: PASS (verified completion), UNVERIFIED (done without checks), BLOCKED (cannot proceed), or FAILED (unsuccessful check/change). Include result or blocker, commands and real exits. Last 1-2 lines: what you skipped, any risk.
